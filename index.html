@@ -60,7 +60,26 @@
     const card = document.createElement("div");
     card.className = "card";
     card.innerText = name + "\nChef: " + chef + "\nDeadline: " + deadline + "\nPriority: " + get("priority").value;
-    get("todo").appendChild(card);
+    addButtons(card);    
+get("todo").appendChild(card);
     get("form").reset();
   };
+  function addButtons(card) {
+    const row = document.createElement("div");
+    addButton(row, card, "To Do", "todo");
+    addButton(row, card, "Start cooking", "progress");
+    addButton(row, card, "Serve", "served");
+    card.appendChild(row);
+  }
+
+  function addButton(row, card, label, column) {
+    const button = document.createElement("button");
+    button.textContent = label;
+    button.onclick = function () {
+      get(column).appendChild(card);
+    };
+    row.appendChild(button);
+  }
+
+  document.querySelectorAll(".card").forEach(addButtons);
 </script>
