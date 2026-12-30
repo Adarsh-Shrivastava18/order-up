@@ -3,16 +3,27 @@
 <title>Order Up</title>
 <style>
   body { font-family: sans-serif; background: #fff4e0; }
-  .card { background: white; padding: 10px; border-left: 6px solid tomato; }
+  .card { background: white; padding: 10px; border-left: 6px solid tomato; margin-bottom: 12px;}
 </style>
 
 <h1>Order Up Kitchen</h1>
+<form id="form">
+  <input id="name" placeholder="Order name">
+  <input id="chef" placeholder="Chef">
+  <input id="deadline" type="date">
+  <select id="priority">
+    <option>High</option>
+    <option>Medium</option>
+    <option>Low</option>
+  </select>
+  <button>Add order</button>
+</form>
 
 <h2>To Do</h2>
 <div id="todo">
   <div class="card">
     <h3>Make event poster</h3>
-    <p>Chef: Adarsh</p>
+    <p>Chef: Rohan</p>
     <p>Deadline: 5 Jan</p>
     <p>Priority: High</p>
   </div>
@@ -30,3 +41,26 @@
 
 <h2>Served</h2>
 <div id="served"></div>
+<script>
+  function get(id) {
+    return document.getElementById(id);
+  }
+
+  get("form").onsubmit = function (event) {
+    event.preventDefault();
+    const name = get("name").value.trim();
+    const chef = get("chef").value.trim();
+    const deadline = get("deadline").value;
+
+    if (name === "" || chef === "" || deadline === "") {
+      alert("Please fill in all fields");
+      return;
+    }
+
+    const card = document.createElement("div");
+    card.className = "card";
+    card.innerText = name + "\nChef: " + chef + "\nDeadline: " + deadline + "\nPriority: " + get("priority").value;
+    get("todo").appendChild(card);
+    get("form").reset();
+  };
+</script>
